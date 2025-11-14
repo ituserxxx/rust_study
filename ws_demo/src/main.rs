@@ -5,10 +5,15 @@ use url::Url;
 
 #[tokio::main]
 async fn main() {
+    // 启动 WebSocket 服务器作为异步任务运行
     tokio::spawn(async move {
         run_server().await;
     });
+
+    // 等待 500 毫秒，确保服务器已启动
     tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+
+    // 启动 WebSocket 客户端并连接到服务器
     run_client().await;
 }
 
